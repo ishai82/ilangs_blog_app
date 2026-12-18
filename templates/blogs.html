@@ -1,0 +1,57 @@
+{% extends "master.html" %}
+
+{% block title %}Mises à jour{% endblock %}
+
+{% block content %}
+<form method="get" class="flex flex-wrap items-center gap-3">
+  <input
+    type="text"
+    name="q"
+    value="{{ search }}"
+    placeholder="Rechercher un article..."
+    class="flex-1 rounded-none px-3 py-2 border border-gray-300 focus:outline-none focus:border-black"
+  >
+
+  <select
+    name="cat"
+    class="rounded-none px-3 py-2 border border-gray-300 bg-white focus:outline-none focus:border-black"
+  >
+    <option value="">Toutes les catégories</option>
+    {% for cat in cats %}
+      <option value="{{ cat.id }}" {% if selected_cat == cat.id|stringformat:"s" %}selected{% endif %}>
+        {{ cat.name }}
+      </option>
+    {% endfor %}
+  </select>
+
+  <button
+    type="submit"
+    class="rounded-none px-5 py-2 bg-black text-white hover:bg-gray-800 cursor-pointer"
+  >
+    Filtrer
+  </button>
+
+  {% if search or selected_cat %}
+    <a href="{% url 'blog_list' %}" class="text-sm text-gray-600 underline hover:text-black">
+      Réinitialiser
+    </a>
+  {% endif %}
+</form>
+
+<div class="mt-6 space-y-4">
+  {% for blog in blogs %}
+    <article class="border-b border-gray-200 pb-4">
+      <h2 class="text-xl font-semibold">
+        <a href="{% url 'blog_detail' blog.slug %}" class="hover:underline">
+          {{ blog.title }}
+        </a>
+      </h2>
+      <p class="text-sm text-gray-500 mt-1">
+        {{ blog.cat.name }} &raquo; {{ blog.read_time }} min &raquo; Il y a {{ blog.create_date|timesince }}
+      </p>
+    </article>
+  {% empty %}
+    <p class="text-gray-500">Aucun article trouvé.</p>
+  {% endfor %}
+</div>
+{% endblock %}

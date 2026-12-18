@@ -1,0 +1,55 @@
+{% extends "master.html" %}
+
+{% block title %}Publier un article{% endblock %}
+
+{% block content %}
+  <section class="py-12 max-w-2xl mx-auto w-full space-y-8">
+    <div class="border-b border-noir/15 pb-4">
+      <span class="text-xs font-semibold uppercase tracking-widest text-noir/60">
+        Nouveau post
+      </span>
+      <h1 class="text-4xl font-bold text-noir mt-1">Publier un article</h1>
+    </div>
+
+    <form method="post" class="space-y-6">
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+        <div class="p-4 border border-noir bg-green text-noir text-sm">
+          {{ form.non_field_errors }}
+        </div>
+      {% endif %}
+
+      {% for field in form %}
+        <div class="space-y-2">
+          <label for="{{ field.id_for_label }}" class="block text-xs font-semibold uppercase tracking-widest text-noir">
+            {{ field.label }}
+          </label>
+
+          {{ field }}
+
+          {% if field.help_text %}
+            <p class="text-xs text-noir/60">{{ field.help_text }}</p>
+          {% endif %}
+
+          {% for error in field.errors %}
+            <p class="text-xs text-red-600 font-medium">{{ error }}</p>
+          {% endfor %}
+        </div>
+      {% endfor %}
+
+      <div class="pt-4 flex items-center justify-between border-t border-noir/15">
+        <a href="{% url 'blog_list' %}" class="text-sm text-noir/70 hover:text-noir">
+          &laquo; Annuler
+        </a>
+
+        <button
+          type="submit"
+          class="px-6 py-3 bg-green text-noir font-semibold border border-noir/60 transition-colors hover:bg-noir hover:text-white cursor-pointer"
+        >
+          Publier &raquo;
+        </button>
+      </div>
+    </form>
+  </section>
+{% endblock %}

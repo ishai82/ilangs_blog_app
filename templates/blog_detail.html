@@ -1,0 +1,40 @@
+{% extends "master.html" %}
+
+{% block title %}{{ blog.title }}{% endblock %}
+
+{% block content %}
+  <article class="py-12 space-y-10">
+
+    <div class="w-full min-h-[280px] bg-green border border-noir/15 flex flex-col items-center justify-center text-center px-6 py-12 space-y-4">
+      <span class="text-xs font-semibold uppercase tracking-widest text-noir/70">
+        {{ blog.cat_name }} · {{ blog.author }} · {{ blog.read_time }} min
+      </span>
+
+      <h1 class="text-4xl md:text-5xl font-bold text-noir max-w-3xl leading-tight">
+        {{ blog.title }}
+      </h1>
+
+      {% if blog.was_recent %}
+        <span class="text-[10px] font-semibold uppercase tracking-wider border border-noir/30 px-2.5 py-0.5 text-noir">
+          Récent
+        </span>
+      {% endif %}
+    </div>
+
+    <div class="max-w-3xl mx-auto space-y-10">
+      <div class="text-noir/85 leading-relaxed whitespace-pre-line">
+        {{ blog.content }}
+      </div>
+
+      <div class="pt-8 border-t border-noir/15 flex items-center justify-between">
+        <a href="javascript:history.back()" class="text-sm font-medium text-noir/70 hover:text-noir">
+          &laquo; Retour
+        </a>
+        <span class="text-xs text-noir/50">
+          Il y a {{ blog.create_date|timesince }}
+        </span>
+      </div>
+    </div>
+
+  </article>
+{% endblock %}

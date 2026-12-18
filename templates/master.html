@@ -1,0 +1,69 @@
+{% load static %}
+<!doctype html>
+<html lang="{{ LANGUAGE_CODE|default:'fr' }}">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>blog</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Firjar:wght@100..800&family=Scoutie+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style type="text/tailwindcss">
+      @theme {
+        --color-noir: #222;
+        --color-green: #e8f89a;
+
+        --font-main: "Barlow", sans-serif;
+      }
+    </style>
+
+  </head>
+  <body class="bg-white font-main text-noir">
+    <div class="min-h-screen flex flex-col">
+      <header
+        class="w-full px-20 py-4 flex items-center justify-between"
+      >
+        <a href="{% url 'index' %}">
+          <img src="{% static 'logo.svg' %}" alt="logo" class="h-10 w-auto" />
+        </a>
+
+        <div class="space-x-10 text-sm">
+            <a class="px-2 py-2 hover:bg-green/20" href="{% url 'blog_list' %}"> Blog </a>
+            <a class="px-2 py-2 hover:bg-green/20" href="{% url 'blog_create' %}"> Publier un article </a>
+        </div>
+
+        <div>
+          <form action="{% url 'set_language' %}" method="post">
+            {% csrf_token %}
+            <select
+              name="language"
+              onchange="this.form.submit()"
+              class="border border-neutral-300 rounded-md px-3 py-1.5 text-sm bg-white focus:outline-none"
+            >
+              {% for code, name in LANGUAGES %}
+                <option value="{{ code }}" {% if code == LANGUAGE_CODE %}selected{% endif %}>
+                  {{ name }}
+                </option>
+              {% endfor %}
+            </select>
+          </form>
+        </div>
+
+      </header>
+
+      <main class="flex-1 flex flex-col w-full max-w-7xl mx-auto px-6 py-8">
+        {% block content %}{% endblock %}
+      </main>
+
+      <footer class="mt-auto w-full text-sm px-6 py-6 bg-green">
+        {% now 'd/m/Y' %}
+      </footer>
+    </div>
+  </body>
+</html>

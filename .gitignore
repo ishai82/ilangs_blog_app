@@ -1,0 +1,26 @@
+# Variables d'environnement & secrets (ne JAMAIS commiter)
+.env
+deepl_key.txt
+
+# Environnements virtuels
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Django
+*.log
+db.sqlite3
+staticfiles/
+media/
+
+# Éditeurs / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,26 @@
+[project]
+name = "blog-web"
+version = "0.1.0"
+description = "Créer un blog d actualités et internationaliser le site..."
+authors = [
+    {name = "ishai82",email = "ishaimazal@gmail.com"}
+]
+requires-python = ">=3.14,<4"
+dependencies = [
+    "django (>=6.1.4,<7.0.0)",
+    "django-environ (>=0.14.0,<0.15.0)",
+    "django-ilangs (>=0.2.0,<0.3.0)",
+    "deepl (>=2.1.0,<3.0.0)"
+]
+
+[tool.poetry]
+package-mode = false
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "django-browser-reload (>=1.21.0,<2.0.0)"
+]
